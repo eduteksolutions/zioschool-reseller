@@ -5,8 +5,10 @@ WORKDIR /src
 COPY ZioReseller/ZioReseller.csproj ZioReseller/
 RUN dotnet restore ZioReseller/ZioReseller.csproj
 
-COPY . .
-RUN dotnet publish ZioReseller/ZioReseller.csproj -c Release -o /app/publish
+COPY ZioReseller/ ZioReseller/
+WORKDIR /src/ZioReseller
+
+RUN dotnet publish ZioReseller.csproj -c Release -o /app/publish
 
 FROM mcr.microsoft.com/dotnet/aspnet:8.0
 WORKDIR /app
