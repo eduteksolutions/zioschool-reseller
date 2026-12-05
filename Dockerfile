@@ -1,14 +1,11 @@
-
 FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
 WORKDIR /src
 
-COPY ZioReseller/ZioReseller.csproj ZioReseller/
-RUN dotnet restore ZioReseller/ZioReseller.csproj
+COPY ZioReseller.csproj ./
+RUN dotnet restore ZioReseller.csproj
 
-COPY ZioReseller/ ZioReseller/
-WORKDIR /src/ZioReseller
-
-RUN dotnet publish ZioReseller.csproj -c Release -o /app/publish
+COPY . .
+RUN dotnet publish ZioReseller.csproj -c Release -o /app/publish --no-restore
 
 FROM mcr.microsoft.com/dotnet/aspnet:8.0
 WORKDIR /app
