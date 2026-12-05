@@ -1,0 +1,74 @@
+﻿@model ZioReseller.Models.Database.Reseller
+
+@{
+    ViewData["Title"] = "Reseller Dashboard";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2>Welcome, @Model.ResellerName</h2>
+            <p class="text-muted">
+                Reseller Code: @Model.ResellerCode
+            </p>
+        </div>
+
+        <form asp-controller="Account" asp-action="Logout" method="post">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn btn-danger">
+                Logout
+            </button>
+        </form>
+    </div>
+
+    <!-- Reseller Information -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4">
+            <div class="card shadow-sm p-3">
+                <h6>Commission Type</h6>
+                <h4>@Model.CommissionType</h4>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm p-3">
+                <h6>Commission Value</h6>
+                <h4>@Model.CommissionValue %</h4>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm p-3">
+                <h6>Account Status</h6>
+                <h4>@Model.Status</h4>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ZioSchool User Management -->
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">ZioSchool Account Management</h5>
+        </div>
+
+        <div class="card-body">
+            <p>Create and manage ZioSchool accounts for your customers.</p>
+
+            <a asp-controller="ZioUser"
+               asp-action="Create"
+               class="btn btn-primary me-2">
+                + Create ZioSchool User
+            </a>
+
+            <a asp-controller="ZioUser"
+               asp-action="Index"
+               class="btn btn-success">
+                My ZioSchool Accounts
+            </a>
+        </div>
+    </div>
+
+</div>

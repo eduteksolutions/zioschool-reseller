@@ -1,0 +1,206 @@
+﻿
+@{
+    ViewData["Title"] = "Reseller Login";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>ZioReseller | Login</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <style>
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #102b55, #2874b8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: Arial, sans-serif;
+        }
+
+        .login-wrapper {
+            width: 100%;
+            max-width: 430px;
+            padding: 15px;
+        }
+
+        .login-card {
+            background: #fff;
+            padding: 40px;
+            border-radius: 18px;
+            box-shadow: 0 15px 45px rgba(0,0,0,.2);
+        }
+
+        .logo {
+            width: 65px;
+            height: 65px;
+            background: #1559a5;
+            color: #fff;
+            font-size: 32px;
+            font-weight: bold;
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: auto;
+        }
+
+        .form-control {
+            height: 48px;
+            border-radius: 8px;
+        }
+
+        .btn-login {
+            height: 48px;
+            background: #1559a5;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .btn-login:hover {
+            background: #103f78;
+            color: white;
+        }
+
+        .brand {
+            color: #1559a5;
+            font-weight: bold;
+        }
+
+        .footer {
+            color: #fff;
+            font-size: 12px;
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        @@media(max-width: 480px) {
+            .login-card {
+                padding: 28px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-wrapper">
+
+        <div class="login-card">
+
+            <div class="text-center mb-4">
+                <div class="logo">Z</div>
+
+                <h3 class="fw-bold mt-3 mb-1">ZioReseller</h3>
+
+                <p class="text-muted">
+                    Reseller Partner Portal
+                </p>
+            </div>
+
+            <form asp-controller="Account"
+                  asp-action="Login"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger small mb-3">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">
+                        Email Address
+                    </label>
+
+                    <input type="email"
+                           name="Email"
+                           class="form-control"
+                           placeholder="Enter your email"
+                           autocomplete="username"
+                           required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">
+                        Password
+                    </label>
+
+                    <div class="input-group">
+                        <input type="password"
+                               name="Password"
+                               id="password"
+                               class="form-control"
+                               placeholder="Enter your password"
+                               autocomplete="current-password"
+                               required />
+
+                        <button type="button"
+                                class="btn btn-outline-secondary"
+                                onclick="togglePassword()">
+                            Show
+                        </button>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mb-4">
+
+                    <div class="form-check">
+                        <input type="checkbox"
+                               name="RememberMe"
+                               value="true"
+                               class="form-check-input"
+                               id="rememberMe" />
+
+                        <label class="form-check-label"
+                               for="rememberMe">
+                            Remember me
+                        </label>
+                    </div>
+
+                    <a href="#"
+                       class="text-decoration-none small">
+                        Forgot Password?
+                    </a>
+
+                </div>
+
+                <button type="submit"
+                        class="btn btn-login w-100">
+                    Sign In
+                </button>
+
+            </form>
+
+        </div>
+
+        <div class="footer">
+            Powered by <strong>Edutek Software Solutions</strong>
+            <br />
+            © 2026 All Rights Reserved
+        </div>
+
+    </div>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        function togglePassword() {
+            var input = document.getElementById("password");
+
+            input.type = input.type === "password"
+                ? "text"
+                : "password";
+        }
+    </script>
+
+</body>
+</html>

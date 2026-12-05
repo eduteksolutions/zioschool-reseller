@@ -1,0 +1,76 @@
+﻿@model List<ZioReseller.Models.ZioSchoolUserViewModel>
+
+@{
+    ViewData["Title"] = "My ZioSchool Accounts";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h2>My ZioSchool Accounts</h2>
+            <p class="text-muted">Accounts created by you</p>
+        </div>
+
+        <a asp-controller="ZioUser"
+           asp-action="Create"
+           class="btn btn-primary">
+            + Create New User
+        </a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th>User ID</th>
+                            <th>User Name</th>
+                            <th>Login Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Created Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@item.UserID</td>
+                                    <td>@item.UserName</td>
+                                    <td>@item.LoginName</td>
+                                    <td>@item.EmailID</td>
+                                    <td>@item.Role</td>
+                                    <td>@item.CreationDate?.ToString("dd-MMM-yyyy")</td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="6" class="text-center text-muted">
+                                    No ZioSchool accounts created yet.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <a asp-controller="Reseller"
+       asp-action="Dashboard"
+       class="btn btn-secondary mt-3">
+        Back to Dashboard
+    </a>
+</div>
